@@ -1,5 +1,13 @@
 Until document is completed, use '\qtwopages \shipout\vbox{}' instead of '\quire{...}'
 
+To create empty in the beginning use:
+  \begingroup
+  \nopagenumbers
+  \line{}\vfil\eject
+  \endgroup
+To create empty page in the end use:
+  \shipout\vbox{}
+
 =======================================================================================
 DESIGN DECISIONS:
 
