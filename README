@@ -9,6 +9,7 @@ To create empty page in the end use:
   \shipout\vbox{}
 
 =======================================================================================
+
 DESIGN DECISIONS:
 
 Open log-file in graphical text editor and delete or add excess or missing
@@ -92,6 +93,8 @@ Manual build of dvips is used in order that dvips will work identically on all s
 (older versions of dvips from TeXlive produce upside-down output of
 landscape orientation unless you do extra configuration, while newer ones work
 properly out of the box).
+
+=======================================================================================
 
 I have no idea why in 2021 tuneup Knuth decided to implement the change 431 in tex82.bug,
 his code was already correct. Because the 'base_ptr > 0' check in 
