@@ -1,0 +1,7 @@
+sudo apt install texlive-metapost
+NOTE: do 'adduser user staff' to use /usr/local/share/texmf/, or use ~/.texlive... without mktexlsr
+mkdir -p /usr/local/share/texmf/fonts/map/
+cp ~/th/gbsnu/gbsnu.map /usr/local/share/texmf/fonts/map/
+cp -r ~/th/gbsnu/type1/ /usr/local/share/texmf/fonts/
+cp -r ~/th/gbsnu/tfm/ /usr/local/share/texmf/fonts/
+mktexlsr /usr/local/share/texmf
