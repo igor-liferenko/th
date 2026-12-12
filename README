@@ -74,8 +74,8 @@ Plain TeX was designed with Letter paper in mind (8.5in x 11in, with 1in space
 on each side). But I use A4 paper (210mm x 297mm). Therefore, space on each side
 must be changed. This is achieved by setting \pdfhorigin and \pdfvorigin.
 Their values are calculated as follows:
-  (210mm-(8.5in-1in-1in)*25.4mm)/2=22.45mm
-  (297mm-(11in-1in-1in)*25.4mm)/2=34.2mm
+  (210mm - 6.5in)/2 = 22.45mm
+  (297mm - 9in)/2 = 34.2mm
 
 PS is used instead of PDF because PS format allows to split document into pages,
 leaving the rest of the document intact. And page splitting is critical, because
