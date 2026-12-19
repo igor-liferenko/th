@@ -60,9 +60,10 @@ as in mp3/README).
 
 Start tex file with the line %&<format> (e.g., %&10pt),
 if you need that this format will be used. This works when we use only name
-of file (with or without extension) as argument to tex (not e.g., tex 'story \end'),
+of file (with or without extension) as argument to tex (not e.g., tex 'mystory \end'),
 and this name must be specified via absolute path or relative to current
 directory (TeXinputs is not examined).
+(If you need to specify format in such constructs, use, e.g., tex '&10pt mystory \end'.)
 
 The dimensions \pdfpagewidth, \pdfpageheight, \pdfhorigin and \pdfvorigin
 (paper size, horizontal and vertical origins) are added to TeX.
@@ -74,6 +75,8 @@ and vertical origins. This works when we use only name
 of file (with or without extension) as argument to mf (not e.g., mf 'io end'),
 and this name must be specified via absolute path or relative to current
 directory (MFinputs is not examined).
+(If you need to specify paper size and/or horizontal and vertical origins in such
+constructs, use, e.g., pdfhorigin=1cm mf 'io end'.)
 For example:
   %! pdfpagewidth=210mm pdfpageheight=297mm pdfhorigin=4.1mm pdfvorigin=20mm
 These values are appended to comment of GF file (and passed through to comment
