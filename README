@@ -58,25 +58,33 @@ But this method has a restriction: ./ fonts must be in a form which does not ass
 manual input (if manual input is assumed, like on p.39 in MFbook, use the same method
 as in mp3/README).
 
-Start tex file with the line %&<format> (e.g., %&10pt),
+Start tex file with the line
+    %&FORMAT
 if you need that this format will be used. This works when we use only name
-of file (with or without extension) as argument to tex (not e.g., tex 'mystory \end'),
+of file (with or without extension) as argument to tex (not e.g., tex 'foo \end'),
 and this name must be specified via absolute path or relative to current
 directory (TeXinputs is not examined).
-(If you need to specify format in such constructs, use, e.g., tex '&10pt mystory \end'.)
+(If you need to specify format in such constructs, use
+    tex '&10pt foo \end'
+It is assumed that the first line of foo.tex is %&10pt)
 
 The dimensions \pdfpagewidth, \pdfpageheight, \pdfhorigin and \pdfvorigin
-(paper size, horizontal and vertical origins) are added to TeX.
+(paper width/height, horizontal/vertical origins) are added to TeX.
 Their values are appended to DVI file comment.
 In mytex/dvips they are extracted and passed to dvips via -T and -O options.
 
-Start mf file with %! line if you need to set paper size and/or horizontal
-and vertical origins. This works when we use only name
-of file (with or without extension) as argument to mf (not e.g., mf 'io end'),
+Start mf file with the line
+    %! pdfpagewidth=DIMEN1 pdfpageheight=DIMEN2 pdfhorigin=DIMEN3 pdfvorigin=DIMEN4
+if you need to set paper width/height and horizontal/vertical origins
+(or some subset of them).
+This works when we use only name
+of file (with or without extension) as argument to mf (not e.g., mf 'bar end'),
 and this name must be specified via absolute path or relative to current
 directory (MFinputs is not examined).
-(If you need to specify paper size and/or horizontal and vertical origins in such
-constructs, use, e.g., pdfhorigin=1cm mf 'io end'.)
+(If you need to specify paper width/height and horizontal/vertical origins in such
+constructs, use
+    pdfhorigin=1cm pdfvorigin=1cm mf 'bar end'
+It is assumed that the first line of bar.mf is %! pdfhorigin=1cm pdfvorigin=1cm)
 For example:
   %! pdfpagewidth=210mm pdfpageheight=297mm pdfhorigin=4.1mm pdfvorigin=20mm
 These values are appended to comment of GF file (and passed through to comment
@@ -105,7 +113,7 @@ PJL commands).
 Manual build of dvips is used in order that dvips will work identically on all systems
 (older versions of dvips from TeXlive produce upside-down output of
 landscape orientation unless you do extra configuration, while newer ones work
-properly out of the box).
+properly without any confuguration).
 
 =======================================================================================
 
