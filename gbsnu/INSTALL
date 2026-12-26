@@ -1,4 +1,0 @@
-mkdir -p ~/.texmf-var/fonts/map/
-cp ~/th/gbsnu/gbsnu.map ~/.texmf-var/fonts/map/
-cp -r ~/th/gbsnu/type1/ ~/.texmf-var/fonts/
-cp -r ~/th/gbsnu/tfm/ ~/.texmf-var/fonts/
